@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: weather-backend
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:weather_db}
+    username: ${POSTGRES_USER:weather}
+    password: ${POSTGRES_PASSWORD:weather}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+    open-in-view: false
+
+# OpenWeatherMap API (get key from https://openweathermap.org/api)
+openweather:
+  api-key: ${OPENWEATHER_API_KEY:}
+  base-url: https://api.openweathermap.org/data/2.5
+
+# Cities to fetch and store periodically (comma-separated names)
+weather:
+  cities: New York,London,Tokyo,Los Angeles,Paris,Sydney,Mumbai,Toronto
+  snapshot-interval-cron: "0 0 * * * ?"  # every hour
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# CORS allowed origin (Next.js dev server)
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
